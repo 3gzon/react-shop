@@ -76,36 +76,36 @@ npm run build
 
 Branches are not merged into each other. Each one is a complete, working version of the shop up to that lesson.
 
-## This branch: `05-fetch-products`
+## This branch: `06-search-filter`
 
 ### Learning objectives
 
-- Load products from JSON Server when the Products page opens.
-- Store the result, the loading state, and the error message with `useState`.
-- Run the request once with `useEffect`.
-- Show a different message for loading, failure, and an empty list.
+- Search products by title without another API request.
+- Filter by category and sort by price.
+- Keep the fetched `products` array unchanged.
+- Show how many products match, and a message when none match.
 
 ### Implementation steps
 
-1. Create this branch from `04-json-server`.
-2. Start JSON Server with `npm run server` so `http://localhost:3001` is available.
-3. Remove the static product array from `src/pages/Products.jsx`.
-4. Add `products`, `loading`, and `error` state.
-5. Write `getProducts` in the same file. It uses `fetch` and `async` / `await`.
-6. Call `getProducts` from `useEffect` with an empty dependency array.
-7. Render a loading message, an error message, "No products found.", or the product grid.
+1. Create this branch from `05-fetch-products`.
+2. Add `search`, `selectedCategory`, and `sortBy` state in `Products.jsx`.
+3. Place a search input, category dropdown, price dropdown, and Clear Filters button above the grid.
+4. Build the visible list with `filter()` and `sort()` while rendering.
+5. Copy the filtered list before sorting so `products` stays in its original order.
+6. Show the number of matches, the grid, or a message when nothing matches.
 
-`ProductCard` still receives one `product` object through props. The fetch stays inside `Products.jsx` so the request is easy to read.
+The controls stay above the product grid. There is no sidebar. `useEffect` still only loads products. Filtered results are not stored in state, and `useMemo` is not used.
 
 ### Concepts introduced
 
-- **useState**: remembers a value between renders. `products` starts as `[]`, `loading` starts as `true`, and `error` starts as `""`. Calling `setProducts`, `setLoading`, or `setError` updates the value and renders the component again.
-- **useEffect**: runs code after the component appears on the page. The products request belongs here because it talks to the network, which is not part of drawing the page.
-- **Dependency array**: the second argument of `useEffect`. `[]` means "run this once, when the component first mounts." Later lessons can put values in the array when the effect should run again after those values change.
-- **async / await**: `async` marks `getProducts` as a function that waits on a promise. `await fetch(...)` pauses that function until the response arrives, then continues on the next line. `response.ok` is checked before `response.json()` so a failed HTTP status is not treated as product data.
-- **try, catch, and finally**: `try` wraps the request. `catch` runs when the request throws, including a failed `response.ok`, and stores the error message. `finally` runs after success or failure and sets `loading` to `false`.
-- **Conditional rendering**: the page chooses one piece of JSX. While `loading` is true, it shows "Loading products...". If `error` has text, it shows that message. If `products` is empty, it shows "No products found." Otherwise `products.map()` renders a `ProductCard` for each item.
+- **Controlled input**: React state is the source of the value. The search box uses `value={search}`, so the text on screen is whatever `search` currently is.
+- **onChange**: the function that runs when the user types or picks an option. `onChange={(event) => setSearch(event.target.value)}` saves the new text and React renders the page again.
+- **filter()**: returns a new array with the items that pass a test. The test checks the title with `toLowerCase()` and `includes()`, so `lamp` matches `Desk Lamp`. It also keeps every product when the category is `All`, or only products whose `category` matches the dropdown.
+- **sort()**: changes the order of the array it is called on. Price low to high uses `firstProduct.price - secondProduct.price`. Price high to low subtracts in the other direction. Default leaves the API order as it is. Because `sort()` edits its array, the code copies the filtered list with `[...filteredProducts]` before sorting. The original `products` array is not reordered.
+- **Derived data**: `visibleProducts` is calculated from `products`, `search`, `selectedCategory`, and `sortBy` during render. It is not a separate state variable. When one of those values changes, React renders again and the list is calculated again.
+
+Clear Filters sets the search text to `""`, the category to `All`, and the sort option to `Default`.
 
 ## What comes next
 
-The next lesson, branch `06-search-filter`, lets students search and filter the products loaded from the API.
+The next lesson, branch `07-product-details`, opens one product on its own page.
