@@ -76,43 +76,40 @@ npm run build
 
 Branches are not merged into each other. Each one is a complete, working version of the shop up to that lesson.
 
-## This branch: `08-register`
+## This branch: `09-login`
 
 ### Learning objectives
 
-- Build a controlled registration form.
-- Validate the fields before sending them to the API.
-- Stop a second account from using the same email.
-- Save a new user with `POST /users`.
+- Sign in by checking the email and password against JSON Server.
+- Keep the signed-in user in `App` and pass it down through props.
+- Show the user name and a Logout button after sign-in.
+- Keep the password out of the saved user object.
 
 ### Implementation steps
 
-1. Create this branch from `07-product-details`.
-2. Replace the placeholder in `src/pages/Register.jsx` with a form.
-3. Store the full name, email, password, confirm password, error message, and submitting state with `useState`.
-4. Use the `Input` and `Button` components.
-5. Handle `onChange` for each field and `onSubmit` for the form.
-6. Call `event.preventDefault()` so the browser does not reload the page.
-7. Require every field, check the email format, require at least 6 characters, and require the passwords to match.
-8. Normalize the email with `trim()` and `toLowerCase()`.
-9. `GET /users?email=` with `encodeURIComponent` before creating the account.
-10. `POST` only `name`, `email`, and `password`. JSON Server creates the `id`.
-11. Show validation and API errors. Disable the button while the request is running.
-12. After success, navigate to `/login`.
+1. Create this branch from `08-register`.
+2. Add `currentUser` state in `App.jsx`. It starts as `null`.
+3. Write `handleLogin` and `handleLogout` in `App`.
+4. Pass `handleLogin` to `Login`, and pass `currentUser` and `handleLogout` to `Navbar`.
+5. Build the login form with email, password, loading, and error state.
+6. Normalize the email with `trim()` and `toLowerCase()`.
+7. `GET /users?email=` using `encodeURIComponent`, then compare the password.
+8. On success, save only `id`, `name`, and `email`, then go to `/products`.
+9. Show Login and Register when nobody is signed in. Show the name and Logout when someone is.
+10. Send signed-in users away from `/login` and `/register`.
 
-Login itself is still a placeholder.
+Logout sets `currentUser` back to `null` and navigates to `/login`. Nothing is stored in Local Storage yet, so a refresh signs the user out.
 
 ### Concepts introduced
 
-- **Controlled form**: each input's `value` comes from state, and `onChange` writes the typed text back into state.
-- **onSubmit**: runs when the user submits the form. `preventDefault()` stops the normal browser submission.
-- **Validation**: checks that happen before the `POST`. A failed check sets `error` and returns, so the request is not sent.
-- **Duplicate check**: `GET /users?email=ada%40example.com` asks JSON Server for users with that email. `encodeURIComponent` makes characters such as `@` safe inside the URL. If the array is not empty, registration stops.
+- **Lifting state up**: `currentUser` lives in `App` because both the navbar and the login page need it. A child does not keep its own copy. `Login` asks `App` to update the user by calling `handleLogin`.
+- **Passing a callback through props**: `handleLogin` and `handleLogout` are functions created in `App` and passed as props. `Login` calls `handleLogin(user)`. `Navbar` calls `handleLogout` when the button is clicked. The child does not need to know how the state is stored.
+- **Conditional rendering**: `Navbar` chooses what to show. When `currentUser` is `null`, it renders the Login and Register links. When `currentUser` is an object, it renders `currentUser.name` and the Logout button.
 
 ### Security warning
 
-This lesson stores the password as plain text in `db.json`. That is insecure. Anyone who can read the file can read the password. It is acceptable only for this local mock demonstration with fake credentials. Do not use this pattern in a real application, and do not register a password you use anywhere else.
+This is simulated client-side authentication, not real security. The password check happens in the browser, and the password is still stored as plain text in `db.json`. A refresh forgets who is signed in. Never use a real password in this project. Use a fake password that you do not use anywhere else.
 
 ## What comes next
 
-The next lesson, branch `09-login`, checks the email and password and signs the user in.
+The next lesson, branch `10-shopping-cart`, adds products to a cart.

@@ -1,12 +1,10 @@
 import { Link, NavLink } from "react-router-dom";
 
-function Navbar() {
+function Navbar({ currentUser, handleLogout }) {
   const links = [
     { label: "Home", to: "/" },
     { label: "Products", to: "/products" },
     { label: "Cart", to: "/cart" },
-    { label: "Login", to: "/login" },
-    { label: "Register", to: "/register" },
   ];
 
   return (
@@ -15,7 +13,7 @@ function Navbar() {
         <Link to="/" className="text-xl font-bold tracking-tight text-slate-900">
           React Shop
         </Link>
-        <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium">
+        <ul className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-medium">
           {links.map((link) => (
             <li key={link.to}>
               <NavLink
@@ -31,6 +29,47 @@ function Navbar() {
               </NavLink>
             </li>
           ))}
+          {currentUser ? (
+            <>
+              <li className="text-slate-900">{currentUser.name}</li>
+              <li>
+                <button
+                  type="button"
+                  onClick={handleLogout}
+                  className="text-slate-600 hover:text-slate-900"
+                >
+                  Logout
+                </button>
+              </li>
+            </>
+          ) : (
+            <>
+              <li>
+                <NavLink
+                  to="/login"
+                  className={({ isActive }) =>
+                    isActive
+                      ? "text-slate-900 underline decoration-2 underline-offset-4"
+                      : "text-slate-600 hover:text-slate-900"
+                  }
+                >
+                  Login
+                </NavLink>
+              </li>
+              <li>
+                <NavLink
+                  to="/register"
+                  className={({ isActive }) =>
+                    isActive
+                      ? "text-slate-900 underline decoration-2 underline-offset-4"
+                      : "text-slate-600 hover:text-slate-900"
+                  }
+                >
+                  Register
+                </NavLink>
+              </li>
+            </>
+          )}
         </ul>
       </nav>
     </header>
