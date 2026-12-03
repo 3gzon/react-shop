@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate, Routes, Route } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
@@ -10,10 +10,36 @@ import Register from "./pages/Register";
 import Cart from "./pages/Cart";
 import NotFound from "./pages/NotFound";
 
+const cartStorageKey = "react-shop-cart";
+
+function getStoredCart() {
+  const savedCart = localStorage.getItem(cartStorageKey);
+
+  if (!savedCart) {
+    return [];
+  }
+
+  try {
+    const parsedCart = JSON.parse(savedCart);
+
+    if (!Array.isArray(parsedCart)) {
+      return [];
+    }
+
+    return parsedCart;
+  } catch (error) {
+    return [];
+  }
+}
+
 function App() {
   const navigate = useNavigate();
   const [currentUser, setCurrentUser] = useState(null);
-  const [cart, setCart] = useState([]);
+  const [cart, setCart] = useState(getStoredCart);
+
+  useEffect(() => {
+    localStorage.setItem(cartStorageKey, JSON.stringify(cart));
+  }, [cart]);
 
   function handleLogin(user) {
     setCurrentUser(user);
