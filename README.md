@@ -76,36 +76,38 @@ npm run build
 
 Branches are not merged into each other. Each one is a complete, working version of the shop up to that lesson.
 
-## This branch: `06-search-filter`
+## This branch: `07-product-details`
 
 ### Learning objectives
 
-- Search products by title without another API request.
-- Filter by category and sort by price.
-- Keep the fetched `products` array unchanged.
-- Show how many products match, and a message when none match.
+- Open one product with a dynamic route.
+- Read the product id from the address with `useParams`.
+- Load that product from JSON Server when the id changes.
+- Keep the quantity between 1 and the available stock.
 
 ### Implementation steps
 
-1. Create this branch from `05-fetch-products`.
-2. Add `search`, `selectedCategory`, and `sortBy` state in `Products.jsx`.
-3. Place a search input, category dropdown, price dropdown, and Clear Filters button above the grid.
-4. Build the visible list with `filter()` and `sort()` while rendering.
-5. Copy the filtered list before sorting so `products` stays in its original order.
-6. Show the number of matches, the grid, or a message when nothing matches.
+1. Create this branch from `06-search-filter`.
+2. Add the route `/products/:id` in `App.jsx`.
+3. Add a View Details link on each `ProductCard`. The link goes to `/products/` plus that product's id.
+4. Create `ProductDetails.jsx`.
+5. Read `id` with `useParams` and fetch `http://localhost:3001/products/:id`.
+6. Store `product`, `loading`, and `error` in state.
+7. Run the request in `useEffect` with `[id]` as the dependency array.
+8. Show the image, title, description, price, category, stock, quantity selector, and Add to Cart button.
+9. Send the user back to `/products` with `useNavigate`.
 
-The controls stay above the product grid. There is no sidebar. `useEffect` still only loads products. Filtered results are not stored in state, and `useMemo` is not used.
+Add to Cart does not save the product yet. The button is disabled when `stock` is less than 1. An unknown id or a failed request shows an error message.
 
 ### Concepts introduced
 
-- **Controlled input**: React state is the source of the value. The search box uses `value={search}`, so the text on screen is whatever `search` currently is.
-- **onChange**: the function that runs when the user types or picks an option. `onChange={(event) => setSearch(event.target.value)}` saves the new text and React renders the page again.
-- **filter()**: returns a new array with the items that pass a test. The test checks the title with `toLowerCase()` and `includes()`, so `lamp` matches `Desk Lamp`. It also keeps every product when the category is `All`, or only products whose `category` matches the dropdown.
-- **sort()**: changes the order of the array it is called on. Price low to high uses `firstProduct.price - secondProduct.price`. Price high to low subtracts in the other direction. Default leaves the API order as it is. Because `sort()` edits its array, the code copies the filtered list with `[...filteredProducts]` before sorting. The original `products` array is not reordered.
-- **Derived data**: `visibleProducts` is calculated from `products`, `search`, `selectedCategory`, and `sortBy` during render. It is not a separate state variable. When one of those values changes, React renders again and the list is calculated again.
+- **Dynamic route**: a route with a changing part. `path="/products/:id"` matches `/products/1`, `/products/2`, and any other id. The `:id` piece is a parameter, not the word "id" in the address.
+- **useParams**: a React Router hook that reads those parameters. `const { id } = useParams()` gives the id from the current address. On `/products/7`, `id` is `"7"`.
+- **useNavigate**: a React Router hook that moves to another page from JavaScript. `const navigate = useNavigate()` creates that function. The Back to Products button calls `navigate("/products")`.
+- **Dependency array with a value**: `useEffect` runs the fetch when the page first opens and again when `id` changes. Opening another product does not require a manual reload.
 
-Clear Filters sets the search text to `""`, the category to `All`, and the sort option to `Default`.
+The quantity buttons and the number input refuse values below 1. They also refuse a quantity greater than `product.stock`.
 
 ## What comes next
 
-The next lesson, branch `07-product-details`, opens one product on its own page.
+The next lesson, branch `08-register`, adds the registration form.

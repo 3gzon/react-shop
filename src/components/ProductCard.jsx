@@ -1,7 +1,8 @@
+import { Link } from "react-router-dom";
 import Button from "./Button";
 
 function ProductCard({ product }) {
-  const { image, title, category, price } = product;
+  const { id, image, title, category, price } = product;
 
   return (
     <article className="flex h-full flex-col overflow-hidden rounded-xl border border-slate-200 bg-white">
@@ -12,6 +13,12 @@ function ProductCard({ product }) {
         </p>
         <h2 className="text-lg font-semibold text-slate-900">{title}</h2>
         <p className="mt-auto text-lg font-bold text-slate-900">${price}</p>
+        <Link
+          to={`/products/${id}`}
+          className="text-sm font-semibold text-slate-900 underline"
+        >
+          View Details
+        </Link>
         <Button>Add to Cart</Button>
       </div>
     </article>
