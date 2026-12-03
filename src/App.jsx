@@ -13,6 +13,7 @@ import NotFound from "./pages/NotFound";
 function App() {
   const navigate = useNavigate();
   const [currentUser, setCurrentUser] = useState(null);
+  const [cart, setCart] = useState([]);
 
   function handleLogin(user) {
     setCurrentUser(user);
@@ -23,13 +24,78 @@ function App() {
     navigate("/login");
   }
 
+  function addToCart(product, quantity) {
+    setCart((currentCart) => {
+      const amount = Number(quantity);
+
+      if (!product || product.stock < 1 || amount < 1) {
+        return currentCart;
+      }
+
+      const existingItem = currentCart.find((item) => item.id === product.id);
+      const nextQuantity = Math.min(
+        (existingItem ? existingItem.quantity : 0) + amount,
+        product.stock,
+      );
+
+      if (existingItem) {
+        return currentCart.map((item) =>
+          item.id === product.id
+            ? { ...item, ...product, quantity: nextQuantity }
+            : item,
+        );
+      }
+
+      return [...currentCart, { ...product, quantity: nextQuantity }];
+    });
+  }
+
+  function removeFromCart(productId) {
+    setCart((currentCart) => currentCart.filter((item) => item.id !== productId));
+  }
+
+  function increaseQuantity(productId) {
+    setCart((currentCart) =>
+      currentCart.map((item) => {
+        if (item.id !== productId || item.quantity >= item.stock) {
+          return item;
+        }
+
+        return { ...item, quantity: item.quantity + 1 };
+      }),
+    );
+  }
+
+  function decreaseQuantity(productId) {
+    setCart((currentCart) =>
+      currentCart.map((item) => {
+        if (item.id !== productId || item.quantity <= 1) {
+          return item;
+        }
+
+        return { ...item, quantity: item.quantity - 1 };
+      }),
+    );
+  }
+
+  function clearCart() {
+    setCart(() => []);
+  }
+
   return (
     <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900">
-      <Navbar currentUser={currentUser} handleLogout={handleLogout} />
+      <Navbar
+        currentUser={currentUser}
+        handleLogout={handleLogout}
+        cart={cart}
+      />
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/products" element={<Products />} />
-        <Route path="/products/:id" element={<ProductDetails />} />
+        <Route path="/products" element={<Products addToCart={addToCart} />} />
+        <Route
+          path="/products/:id"
+          element={<ProductDetails addToCart={addToCart} />}
+        />
         <Route
           path="/login"
           element={<Login currentUser={currentUser} handleLogin={handleLogin} />}
@@ -38,7 +104,18 @@ function App() {
           path="/register"
           element={<Register currentUser={currentUser} />}
         />
-        <Route path="/cart" element={<Cart />} />
+        <Route
+          path="/cart"
+          element={
+            <Cart
+              cart={cart}
+              removeFromCart={removeFromCart}
+              increaseQuantity={increaseQuantity}
+              decreaseQuantity={decreaseQuantity}
+              clearCart={clearCart}
+            />
+          }
+        />
         <Route path="*" element={<NotFound />} />
       </Routes>
       <Footer />

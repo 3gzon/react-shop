@@ -1,8 +1,9 @@
 import { Link } from "react-router-dom";
 import Button from "./Button";
 
-function ProductCard({ product }) {
-  const { id, image, title, category, price } = product;
+function ProductCard({ product, addToCart }) {
+  const { id, image, title, category, price, stock } = product;
+  const outOfStock = stock < 1;
 
   return (
     <article className="flex h-full flex-col overflow-hidden rounded-xl border border-slate-200 bg-white">
@@ -19,7 +20,9 @@ function ProductCard({ product }) {
         >
           View Details
         </Link>
-        <Button>Add to Cart</Button>
+        <Button disabled={outOfStock} onClick={() => addToCart(product, 1)}>
+          Add to Cart
+        </Button>
       </div>
     </article>
   );

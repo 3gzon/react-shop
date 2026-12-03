@@ -1,17 +1,61 @@
 import { Link } from "react-router-dom";
+import Button from "../components/Button";
+import CartItem from "../components/CartItem";
 
-function Cart() {
+function Cart({
+  cart,
+  removeFromCart,
+  increaseQuantity,
+  decreaseQuantity,
+  clearCart,
+}) {
+  const totalPrice = cart.reduce(
+    (total, item) => total + item.price * item.quantity,
+    0,
+  );
+  const totalQuantity = cart.reduce((total, item) => total + item.quantity, 0);
+
   return (
-    <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-16">
+    <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8">
       <h1 className="text-3xl font-bold text-slate-900">Cart</h1>
-      <p className="mt-2 max-w-xl text-slate-600">
-        Your cart is empty for now. Adding products comes in a later lesson.
-      </p>
+      {cart.length === 0 ? (
+        <p className="mt-6 rounded-xl border border-dashed border-slate-300 bg-white px-4 py-8 text-slate-600">
+          Your cart is empty.
+        </p>
+      ) : (
+        <>
+          <p className="mt-2 text-slate-600">
+            {totalQuantity} {totalQuantity === 1 ? "item" : "items"} in your cart.
+          </p>
+          <div className="mt-6 flex flex-col gap-4">
+            {cart.map((item) => (
+              <CartItem
+                key={item.id}
+                item={item}
+                increaseQuantity={increaseQuantity}
+                decreaseQuantity={decreaseQuantity}
+                removeFromCart={removeFromCart}
+              />
+            ))}
+          </div>
+          <div className="mt-8 flex flex-col gap-4 rounded-xl border border-slate-200 bg-white p-4 sm:max-w-sm">
+            <p className="text-lg font-bold text-slate-900">Subtotal: ${totalPrice}</p>
+            <Button>Checkout</Button>
+            <button
+              type="button"
+              onClick={clearCart}
+              className="text-sm font-semibold text-slate-600 hover:text-slate-900"
+            >
+              Clear cart
+            </button>
+          </div>
+        </>
+      )}
       <Link
         to="/products"
         className="mt-6 inline-flex text-sm font-semibold text-slate-900 underline"
       >
-        Browse products
+        Continue Shopping
       </Link>
     </main>
   );

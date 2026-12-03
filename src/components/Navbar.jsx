@@ -1,11 +1,12 @@
 import { Link, NavLink } from "react-router-dom";
 
-function Navbar({ currentUser, handleLogout }) {
+function Navbar({ currentUser, handleLogout, cart }) {
   const links = [
     { label: "Home", to: "/" },
     { label: "Products", to: "/products" },
     { label: "Cart", to: "/cart" },
   ];
+  const totalQuantity = cart.reduce((total, item) => total + item.quantity, 0);
 
   return (
     <header className="border-b border-slate-200 bg-white">
@@ -25,7 +26,7 @@ function Navbar({ currentUser, handleLogout }) {
                     : "text-slate-600 hover:text-slate-900"
                 }
               >
-                {link.label}
+                {link.to === "/cart" ? `Cart (${totalQuantity})` : link.label}
               </NavLink>
             </li>
           ))}

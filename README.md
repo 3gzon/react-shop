@@ -76,40 +76,38 @@ npm run build
 
 Branches are not merged into each other. Each one is a complete, working version of the shop up to that lesson.
 
-## This branch: `09-login`
+## This branch: `10-shopping-cart`
 
 ### Learning objectives
 
-- Sign in by checking the email and password against JSON Server.
-- Keep the signed-in user in `App` and pass it down through props.
-- Show the user name and a Logout button after sign-in.
-- Keep the password out of the saved user object.
+- Keep one cart array in `App` and share it with the other pages.
+- Add a product once, then increase its quantity on the next add.
+- Stop a quantity from going above the product's stock.
+- Calculate the cart total with `reduce()`.
 
 ### Implementation steps
 
-1. Create this branch from `08-register`.
-2. Add `currentUser` state in `App.jsx`. It starts as `null`.
-3. Write `handleLogin` and `handleLogout` in `App`.
-4. Pass `handleLogin` to `Login`, and pass `currentUser` and `handleLogout` to `Navbar`.
-5. Build the login form with email, password, loading, and error state.
-6. Normalize the email with `trim()` and `toLowerCase()`.
-7. `GET /users?email=` using `encodeURIComponent`, then compare the password.
-8. On success, save only `id`, `name`, and `email`, then go to `/products`.
-9. Show Login and Register when nobody is signed in. Show the name and Logout when someone is.
-10. Send signed-in users away from `/login` and `/register`.
+1. Create this branch from `09-login`.
+2. Add `cart` state in `App.jsx`. It starts as `[]`.
+3. Write `addToCart`, `removeFromCart`, `increaseQuantity`, `decreaseQuantity`, and `clearCart`.
+4. Pass `addToCart` to `Products` and `ProductDetails`.
+5. Pass the cart array and the cart functions to `Cart`.
+6. Show each row with `CartItem`.
+7. Show the total quantity beside the Cart label in the navbar.
+8. Show an empty message when the cart has no items.
 
-Logout sets `currentUser` back to `null` and navigates to `/login`. Nothing is stored in Local Storage yet, so a refresh signs the user out.
+Each cart item keeps the product fields plus `quantity`. Checkout and Local Storage are not built yet. The Checkout button is only a label.
 
 ### Concepts introduced
 
-- **Lifting state up**: `currentUser` lives in `App` because both the navbar and the login page need it. A child does not keep its own copy. `Login` asks `App` to update the user by calling `handleLogin`.
-- **Passing a callback through props**: `handleLogin` and `handleLogout` are functions created in `App` and passed as props. `Login` calls `handleLogin(user)`. `Navbar` calls `handleLogout` when the button is clicked. The child does not need to know how the state is stored.
-- **Conditional rendering**: `Navbar` chooses what to show. When `currentUser` is `null`, it renders the Login and Register links. When `currentUser` is an object, it renders `currentUser.name` and the Logout button.
+- **Shared state**: the cart belongs in `App` because Products, Product Details, Cart, and the navbar all use it. `App` passes the array and the functions down through props.
+- **Immutable array updates**: state is not changed with `push` or `item.quantity = 2`. `map()` returns a new array when a quantity changes. `filter()` returns a new array without the removed item. The spread operator copies a product into a new cart item: `{ ...product, quantity }`.
+- **Functional state setters**: `setCart((currentCart) => ...)` receives the latest cart. That matters when two updates happen close together, because the next update starts from the result of the previous one.
+- **find()**: looks for a cart item with the same product id. If it finds one, `addToCart` increases that quantity instead of adding a second row.
+- **reduce()**: walks through the cart and builds one number. The navbar adds every `quantity` for the Cart label. The cart page adds `price * quantity` for the subtotal and adds the quantities again for the item count.
 
-### Security warning
-
-This is simulated client-side authentication, not real security. The password check happens in the browser, and the password is still stored as plain text in `db.json`. A refresh forgets who is signed in. Never use a real password in this project. Use a fake password that you do not use anywhere else.
+A quantity cannot go below 1 with the minus button, and it cannot go above `stock`. Adding the same product again also stops at `stock`.
 
 ## What comes next
 
-The next lesson, branch `10-shopping-cart`, adds products to a cart.
+The next lesson, branch `11-local-storage`, saves the cart so it stays after a refresh.

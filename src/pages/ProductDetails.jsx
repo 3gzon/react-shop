@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import Button from "../components/Button";
 
-function ProductDetails() {
+function ProductDetails({ addToCart }) {
   const { id } = useParams();
   const navigate = useNavigate();
   const [product, setProduct] = useState(null);
@@ -136,7 +136,12 @@ function ProductDetails() {
               </button>
             </div>
           </div>
-          <Button disabled={outOfStock}>Add to Cart</Button>
+          <Button
+            disabled={outOfStock}
+            onClick={() => addToCart(product, quantity)}
+          >
+            Add to Cart
+          </Button>
         </div>
       </div>
     );
