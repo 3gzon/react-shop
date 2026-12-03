@@ -76,33 +76,35 @@ npm run build
 
 Branches are not merged into each other. Each one is a complete, working version of the shop up to that lesson.
 
-## This branch: `11-local-storage`
+## This branch: `12-checkout-orders`
 
 ### Learning objectives
 
-- Save the cart in the browser with Local Storage.
-- Read the saved cart when the app opens.
-- Keep the cart after a refresh.
-- Ignore saved data that is not a cart array.
+- Protect `/checkout` so only a signed-in user can open it.
+- Collect delivery details in a form and check that every field is filled.
+- Send the cart as one order with `POST /orders`.
+- Show the new order id, then clear the cart.
 
 ### Implementation steps
 
-1. Create this branch from `10-shopping-cart`.
-2. Store the cart under the key `react-shop-cart`.
-3. Read that key when `App` first renders and use it as the starting cart.
-4. Save the cart again with `useEffect` whenever `cart` changes.
-5. Leave checkout for the next lesson.
+1. Create this branch from `11-local-storage`.
+2. Add `ProtectedRoute`. It sends a visitor to `/login` when `currentUser` is missing.
+3. Add the `/checkout` route and wrap `Checkout` with `ProtectedRoute`.
+4. Make the cart Checkout button go to `/checkout`. An empty cart stays on the cart page. A signed-out user goes to `/login`.
+5. Prefill full name and email from `currentUser`.
+6. Show the products, quantities, subtotal, a shipping cost of €5, and the final total.
+7. On submit, `POST` the order. Clear the cart only after JSON Server saves it.
+8. Show the order id from the response. Payment is Cash on Delivery only.
 
-The signed-in user is still kept only in React state. A refresh signs the user out, but the cart remains.
+The order stores `userId`, a `customer` object, and an `items` array. Each item keeps `id`, `title`, `price`, and `quantity`. The request does not include the password.
 
 ### Concepts introduced
 
-- **Local Storage**: a small store in the browser. `localStorage.setItem(key, value)` saves a string. `localStorage.getItem(key)` reads it back. The data stays after refresh and after the tab is closed.
-- **JSON**: Local Storage only stores strings. `JSON.stringify(cart)` turns the array into text. `JSON.parse(savedCart)` turns that text back into an array.
-- **useEffect dependency**: `[cart]` means the save runs after the first render and again after every cart change. Adding, removing, or clearing items writes the new array.
-
-If the saved text is missing or broken, the cart starts as `[]`.
+- **Protected routes**: a route wrapper checks a condition before showing the page. `ProtectedRoute` receives `currentUser`. When it is `null`, the component returns `<Navigate to="/login" replace />` instead of the checkout page.
+- **Nested objects**: one order value can contain other objects and arrays. `customer` groups the delivery fields. `items` is an array of product objects. JSON Server stores that whole shape in `db.json`.
+- **POST requests**: `fetch("http://localhost:3001/orders", { method: "POST", headers, body })` asks the server to create a record. `JSON.stringify(order)` turns the object into text. The response includes the new order with an `id`.
+- **Form submission**: the form `onSubmit` handler calls `event.preventDefault()` so the browser does not reload the page. The handler validates the fields, sets a loading state, and disables Place Order while the request is running.
 
 ## What comes next
 
-The next lesson, branch `12-checkout-orders`, turns the checkout button into an order form.
+The next lesson can list the orders that belong to the signed-in user.

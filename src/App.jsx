@@ -8,7 +8,9 @@ import ProductDetails from "./pages/ProductDetails";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Cart from "./pages/Cart";
+import Checkout from "./pages/Checkout";
 import NotFound from "./pages/NotFound";
+import ProtectedRoute from "./components/ProtectedRoute";
 
 const cartStorageKey = "react-shop-cart";
 
@@ -135,11 +137,24 @@ function App() {
           element={
             <Cart
               cart={cart}
+              currentUser={currentUser}
               removeFromCart={removeFromCart}
               increaseQuantity={increaseQuantity}
               decreaseQuantity={decreaseQuantity}
               clearCart={clearCart}
             />
+          }
+        />
+        <Route
+          path="/checkout"
+          element={
+            <ProtectedRoute currentUser={currentUser}>
+              <Checkout
+                currentUser={currentUser}
+                cart={cart}
+                clearCart={clearCart}
+              />
+            </ProtectedRoute>
           }
         />
         <Route path="*" element={<NotFound />} />

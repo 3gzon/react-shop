@@ -1,14 +1,29 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import Button from "../components/Button";
 import CartItem from "../components/CartItem";
 
 function Cart({
   cart,
+  currentUser,
   removeFromCart,
   increaseQuantity,
   decreaseQuantity,
   clearCart,
 }) {
+  const navigate = useNavigate();
+
+  function handleCheckout() {
+    if (cart.length === 0) {
+      return;
+    }
+
+    if (!currentUser) {
+      navigate("/login");
+      return;
+    }
+
+    navigate("/checkout");
+  }
   const totalPrice = cart.reduce(
     (total, item) => total + item.price * item.quantity,
     0,
@@ -40,7 +55,7 @@ function Cart({
           </div>
           <div className="mt-8 flex flex-col gap-4 rounded-xl border border-slate-200 bg-white p-4 sm:max-w-sm">
             <p className="text-lg font-bold text-slate-900">Subtotal: ${totalPrice}</p>
-            <Button>Checkout</Button>
+            <Button onClick={handleCheckout}>Checkout</Button>
             <button
               type="button"
               onClick={clearCart}
