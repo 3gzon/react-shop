@@ -24,14 +24,31 @@ React Shop is an educational e-commerce application for Unity Tech Hub students.
 
 ## Run the project
 
+Install dependencies once:
+
 ```bash
 npm install
+```
+
+Use two terminals. The React app and JSON Server are separate programs.
+
+Terminal 1 starts the frontend:
+
+```bash
 npm run dev
 ```
 
-Open the local address that Vite prints, usually `http://localhost:5173`.
+Open the address Vite prints, usually `http://localhost:5173`.
 
-To check that the project builds:
+Terminal 2 starts the mock API:
+
+```bash
+npm run server
+```
+
+The API base URL is `http://localhost:3001`. JSON Server reads and writes `db.json`.
+
+To check that the React app builds:
 
 ```bash
 npm run build
@@ -59,47 +76,48 @@ npm run build
 
 Branches are not merged into each other. Each one is a complete, working version of the shop up to that lesson.
 
-## This branch: `03-react-routing`
+## This branch: `04-json-server`
 
 ### Learning objectives
 
-- Move between pages without reloading the browser.
-- Keep the navbar and footer on every page.
-- Show which navigation link matches the current page.
-- Send unknown addresses to a not-found page.
+- Run a mock API with JSON Server 0.17.4.
+- Store products, users, and orders in `db.json`.
+- Read a collection, one item, and a filtered list with GET.
+- Tell GET, POST, PUT, PATCH, and DELETE apart.
 
 ### Implementation steps
 
-1. Create this branch from `02-components-props`.
-2. Install `react-router-dom`.
-3. Wrap the app in `BrowserRouter` inside `src/main.jsx`.
-4. Define the routes in `src/App.jsx`.
-5. Move the product grid from `Home` to `Products`.
-6. Add a hero section on `Home` with a Shop Now link to `/products`.
-7. Add placeholder pages for Login, Register, and Cart, plus a Not Found page.
-8. Replace internal `<a>` tags with `Link` and `NavLink`.
+1. Create this branch from `03-react-routing`.
+2. Install `json-server@0.17.4` as a development dependency.
+3. Add `db.json` with 16 products and empty `users` and `orders` arrays.
+4. Add the `server` script: `json-server --watch db.json --port 3001`.
+5. Start the API in its own terminal and test the endpoints below.
+6. Leave the React product list as the static array from the previous lesson.
 
-### Routes
+### Sample requests
 
-| Path | Page |
+Base URL: `http://localhost:3001`
+
+| Request | What it returns |
 | --- | --- |
-| `/` | Home |
-| `/products` | Products |
-| `/login` | Login |
-| `/register` | Register |
-| `/cart` | Cart |
-| `*` | Not Found |
+| `GET /products` | All 16 products |
+| `GET /products/1` | The product whose `id` is 1 |
+| `GET /products?category=Electronics` | Only Electronics products |
+| `GET /users` | An empty array |
+| `GET /orders` | An empty array |
 
 ### Concepts introduced
 
-- **BrowserRouter**: the component that watches the browser address and lets the rest of the app read it. It wraps `<App />` in `main.jsx`.
-- **Routes**: the list of pages the app can show. React Router looks through this list and picks one match.
-- **Route**: one address and the component to show there. `path="/products"` and `element={<Products />}` means that address renders the products page. `path="*"` matches any address that the other routes did not match.
-- **Link**: a component for moving to another page inside the app. `<Link to="/products">` changes the address without a full page reload. Use it instead of `<a>` for shop pages.
-- **NavLink**: a `Link` that knows when its address is the current one. The `className` function receives `isActive`. The active link is underlined. The `end` prop makes Home active only on `/`, not on every page.
+JSON Server turns `db.json` into a small REST API. Each top-level key becomes a collection. `products`, `users`, and `orders` are the three collections.
 
-Login, Register, and Cart do not check users or store products yet.
+- **GET**: read data. Nothing in `db.json` changes. `GET /products` reads the whole collection. `GET /products/1` reads one product. `GET /products?category=Electronics` reads only products whose `category` is Electronics.
+- **POST**: create a new item. `POST /users` with a JSON body adds one user to the `users` array.
+- **PUT**: replace a whole item. `PUT /products/1` sends a full product object and replaces product 1.
+- **PATCH**: change part of an item. `PATCH /products/1` with `{ "stock": 4 }` updates the stock and leaves the other fields as they are.
+- **DELETE**: remove an item. `DELETE /orders/1` removes the order whose `id` is 1.
+
+The React pages do not call this API yet. The next lesson loads the products with `fetch`.
 
 ## What comes next
 
-The next lesson, branch `04-json-server`, adds mock product data with JSON Server.
+The next lesson, branch `05-fetch-products`, replaces the static product array with data from `GET /products`.

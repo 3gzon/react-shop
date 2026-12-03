@@ -1,0 +1,150 @@
+{
+  "products": [
+    {
+      "id": 1,
+      "title": "Wireless Headphones",
+      "description": "Over-ear headphones with clear sound for study sessions.",
+      "price": 79,
+      "image": "https://picsum.photos/seed/react-shop-headphones/600/400",
+      "category": "Electronics",
+      "stock": 12
+    },
+    {
+      "id": 2,
+      "title": "Mechanical Keyboard",
+      "description": "A compact keyboard with quiet keys for long coding hours.",
+      "price": 99,
+      "image": "https://picsum.photos/seed/react-shop-keyboard/600/400",
+      "category": "Electronics",
+      "stock": 8
+    },
+    {
+      "id": 3,
+      "title": "Wireless Mouse",
+      "description": "A light mouse that works on a desk or a laptop.",
+      "price": 29,
+      "image": "https://picsum.photos/seed/react-shop-mouse/600/400",
+      "category": "Electronics",
+      "stock": 20
+    },
+    {
+      "id": 4,
+      "title": "Portable Speaker",
+      "description": "A small speaker for music while you work.",
+      "price": 59,
+      "image": "https://picsum.photos/seed/react-shop-speaker/600/400",
+      "category": "Electronics",
+      "stock": 10
+    },
+    {
+      "id": 5,
+      "title": "Cotton T-Shirt",
+      "description": "A plain cotton shirt for everyday wear.",
+      "price": 18,
+      "image": "https://picsum.photos/seed/react-shop-tshirt/600/400",
+      "category": "Clothing",
+      "stock": 30
+    },
+    {
+      "id": 6,
+      "title": "Zip Hoodie",
+      "description": "A warm hoodie for cool classrooms.",
+      "price": 42,
+      "image": "https://picsum.photos/seed/react-shop-hoodie/600/400",
+      "category": "Clothing",
+      "stock": 15
+    },
+    {
+      "id": 7,
+      "title": "Denim Jacket",
+      "description": "A classic jacket that layers over a shirt.",
+      "price": 68,
+      "image": "https://picsum.photos/seed/react-shop-jacket/600/400",
+      "category": "Clothing",
+      "stock": 7
+    },
+    {
+      "id": 8,
+      "title": "Running Shoes",
+      "description": "Light shoes for walking between classes.",
+      "price": 85,
+      "image": "https://picsum.photos/seed/react-shop-shoes/600/400",
+      "category": "Clothing",
+      "stock": 9
+    },
+    {
+      "id": 9,
+      "title": "USB-C Hub",
+      "description": "Connect a laptop to a monitor, keyboard, and charger.",
+      "price": 45,
+      "image": "https://picsum.photos/seed/react-shop-hub/600/400",
+      "category": "Accessories",
+      "stock": 18
+    },
+    {
+      "id": 10,
+      "title": "Laptop Stand",
+      "description": "Raises the screen to a more comfortable height.",
+      "price": 35,
+      "image": "https://picsum.photos/seed/react-shop-stand/600/400",
+      "category": "Accessories",
+      "stock": 14
+    },
+    {
+      "id": 11,
+      "title": "Canvas Backpack",
+      "description": "A backpack with room for a laptop and notebooks.",
+      "price": 48,
+      "image": "https://picsum.photos/seed/react-shop-backpack/600/400",
+      "category": "Accessories",
+      "stock": 11
+    },
+    {
+      "id": 12,
+      "title": "Water Bottle",
+      "description": "A reusable bottle to keep at your desk.",
+      "price": 16,
+      "image": "https://picsum.photos/seed/react-shop-bottle/600/400",
+      "category": "Accessories",
+      "stock": 25
+    },
+    {
+      "id": 13,
+      "title": "Desk Lamp",
+      "description": "A small lamp with a warm light for evening study.",
+      "price": 32,
+      "image": "https://picsum.photos/seed/react-shop-lamp/600/400",
+      "category": "Home",
+      "stock": 13
+    },
+    {
+      "id": 14,
+      "title": "Throw Blanket",
+      "description": "A soft blanket for a chair or a bed.",
+      "price": 28,
+      "image": "https://picsum.photos/seed/react-shop-blanket/600/400",
+      "category": "Home",
+      "stock": 16
+    },
+    {
+      "id": 15,
+      "title": "Ceramic Mug Set",
+      "description": "Two mugs for coffee or tea.",
+      "price": 22,
+      "image": "https://picsum.photos/seed/react-shop-mugs/600/400",
+      "category": "Home",
+      "stock": 20
+    },
+    {
+      "id": 16,
+      "title": "Wall Clock",
+      "description": "A simple clock for a bedroom or study.",
+      "price": 26,
+      "image": "https://picsum.photos/seed/react-shop-clock/600/400",
+      "category": "Home",
+      "stock": 10
+    }
+  ],
+  "users": [],
+  "orders": []
+}
