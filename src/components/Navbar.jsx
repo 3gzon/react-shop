@@ -1,18 +1,34 @@
+import { Link, NavLink } from "react-router-dom";
+
 function Navbar() {
-  const links = ["Home", "Products", "Cart", "Login"];
+  const links = [
+    { label: "Home", to: "/" },
+    { label: "Products", to: "/products" },
+    { label: "Cart", to: "/cart" },
+    { label: "Login", to: "/login" },
+    { label: "Register", to: "/register" },
+  ];
 
   return (
     <header className="border-b border-slate-200 bg-white">
       <nav className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-4 sm:flex-row sm:items-center sm:justify-between">
-        <a href="#home" className="text-xl font-bold tracking-tight text-slate-900">
+        <Link to="/" className="text-xl font-bold tracking-tight text-slate-900">
           React Shop
-        </a>
-        <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-slate-600">
-          {links.map((label) => (
-            <li key={label}>
-              <a href="#home" className="hover:text-slate-900">
-                {label}
-              </a>
+        </Link>
+        <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium">
+          {links.map((link) => (
+            <li key={link.to}>
+              <NavLink
+                to={link.to}
+                end
+                className={({ isActive }) =>
+                  isActive
+                    ? "text-slate-900 underline decoration-2 underline-offset-4"
+                    : "text-slate-600 hover:text-slate-900"
+                }
+              >
+                {link.label}
+              </NavLink>
             </li>
           ))}
         </ul>

@@ -59,34 +59,47 @@ npm run build
 
 Branches are not merged into each other. Each one is a complete, working version of the shop up to that lesson.
 
-## This branch: `02-components-props`
+## This branch: `03-react-routing`
 
 ### Learning objectives
 
-- Split the page into small, reusable components.
-- Pass data into a component with props.
-- Read props with destructuring.
-- Render a list of products with `map()`.
+- Move between pages without reloading the browser.
+- Keep the navbar and footer on every page.
+- Show which navigation link matches the current page.
+- Send unknown addresses to a not-found page.
 
 ### Implementation steps
 
-1. Create this branch from `01-project-setup`.
-2. Add `Navbar`, `Footer`, `Button`, `Input`, and `ProductCard` in `src/components`.
-3. Add `Home` in `src/pages` with an array of 6 sample products.
-4. Render each product with `map()` and pass the product object to `ProductCard`.
-5. Show the cards in a Tailwind grid: 1 column on mobile, 2 on tablets, and 3 on desktop.
-6. Keep routing, API calls, and the shopping cart for later lessons.
+1. Create this branch from `02-components-props`.
+2. Install `react-router-dom`.
+3. Wrap the app in `BrowserRouter` inside `src/main.jsx`.
+4. Define the routes in `src/App.jsx`.
+5. Move the product grid from `Home` to `Products`.
+6. Add a hero section on `Home` with a Shop Now link to `/products`.
+7. Add placeholder pages for Login, Register, and Cart, plus a Not Found page.
+8. Replace internal `<a>` tags with `Link` and `NavLink`.
+
+### Routes
+
+| Path | Page |
+| --- | --- |
+| `/` | Home |
+| `/products` | Products |
+| `/login` | Login |
+| `/register` | Register |
+| `/cart` | Cart |
+| `*` | Not Found |
 
 ### Concepts introduced
 
-- **Component**: a function that returns JSX. `Navbar`, `Footer`, `Button`, `Input`, `ProductCard`, and `Home` are components. `App` places `Navbar`, `Home`, and `Footer` on the page.
-- **Props**: inputs a parent passes to a child. `Home` passes one product like this: `<ProductCard product={product} />`. Inside `ProductCard`, the argument `{ product }` receives that object.
-- **Destructuring**: reading fields from an object in one step. `const { image, title, category, price } = product;` creates a variable for each field. The same idea is used in `function Button({ children, type, onClick })`.
-- **Rendering an array**: `products.map()` walks through the array and returns one `ProductCard` for each item. React needs `key={product.id}` so it can tell the cards apart.
-- **Reusable component**: `Button` is written once and used inside every product card. `Input` is ready for later forms. It is not shown on this page yet.
+- **BrowserRouter**: the component that watches the browser address and lets the rest of the app read it. It wraps `<App />` in `main.jsx`.
+- **Routes**: the list of pages the app can show. React Router looks through this list and picks one match.
+- **Route**: one address and the component to show there. `path="/products"` and `element={<Products />}` means that address renders the products page. `path="*"` matches any address that the other routes did not match.
+- **Link**: a component for moving to another page inside the app. `<Link to="/products">` changes the address without a full page reload. Use it instead of `<a>` for shop pages.
+- **NavLink**: a `Link` that knows when its address is the current one. The `className` function receives `isActive`. The active link is underlined. The `end` prop makes Home active only on `/`, not on every page.
 
-`Button` does not add items to a cart yet. The label is only visual.
+Login, Register, and Cart do not check users or store products yet.
 
 ## What comes next
 
-The next lesson, branch `03-react-routing`, connects the navigation labels to real pages.
+The next lesson, branch `04-json-server`, adds mock product data with JSON Server.
