@@ -59,33 +59,34 @@ npm run build
 
 Branches are not merged into each other. Each one is a complete, working version of the shop up to that lesson.
 
-## This branch: `01-project-setup`
+## This branch: `02-components-props`
 
 ### Learning objectives
 
-- Create a React project with Vite.
-- Use JavaScript instead of TypeScript.
-- Connect Tailwind CSS v4 so pages can be styled with utility classes.
-- Start the development server and create a production build.
+- Split the page into small, reusable components.
+- Pass data into a component with props.
+- Read props with destructuring.
+- Render a list of products with `map()`.
 
 ### Implementation steps
 
-1. Create this branch from `main`.
-2. Add `package.json`, `vite.config.js`, and `index.html`.
-3. Add `src/main.jsx`, `src/App.jsx`, and `src/index.css`.
-4. Install React, Vite, and Tailwind CSS.
-5. Show a simple welcome page so the setup can be checked in the browser.
-6. Run `npm run build` before committing.
+1. Create this branch from `01-project-setup`.
+2. Add `Navbar`, `Footer`, `Button`, `Input`, and `ProductCard` in `src/components`.
+3. Add `Home` in `src/pages` with an array of 6 sample products.
+4. Render each product with `map()` and pass the product object to `ProductCard`.
+5. Show the cards in a Tailwind grid: 1 column on mobile, 2 on tablets, and 3 on desktop.
+6. Keep routing, API calls, and the shopping cart for later lessons.
 
 ### Concepts introduced
 
-- **Vite**: the tool that starts the dev server and builds the app.
-- **React**: the library that renders the user interface.
-- **Component**: a function that returns JSX. `App` is the first component.
-- **JSX**: HTML-like syntax inside JavaScript.
-- **Tailwind CSS**: styling with class names such as `text-4xl` and `bg-slate-50`.
-- **Entry file**: `src/main.jsx` finds the `#root` element and renders `App` into it.
+- **Component**: a function that returns JSX. `Navbar`, `Footer`, `Button`, `Input`, `ProductCard`, and `Home` are components. `App` places `Navbar`, `Home`, and `Footer` on the page.
+- **Props**: inputs a parent passes to a child. `Home` passes one product like this: `<ProductCard product={product} />`. Inside `ProductCard`, the argument `{ product }` receives that object.
+- **Destructuring**: reading fields from an object in one step. `const { image, title, category, price } = product;` creates a variable for each field. The same idea is used in `function Button({ children, type, onClick })`.
+- **Rendering an array**: `products.map()` walks through the array and returns one `ProductCard` for each item. React needs `key={product.id}` so it can tell the cards apart.
+- **Reusable component**: `Button` is written once and used inside every product card. `Input` is ready for later forms. It is not shown on this page yet.
+
+`Button` does not add items to a cart yet. The label is only visual.
 
 ## What comes next
 
-The next lesson, branch `02-components-props`, splits the page into reusable components and shows a grid of sample products.
+The next lesson, branch `03-react-routing`, connects the navigation labels to real pages.
