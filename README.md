@@ -76,48 +76,36 @@ npm run build
 
 Branches are not merged into each other. Each one is a complete, working version of the shop up to that lesson.
 
-## This branch: `04-json-server`
+## This branch: `05-fetch-products`
 
 ### Learning objectives
 
-- Run a mock API with JSON Server 0.17.4.
-- Store products, users, and orders in `db.json`.
-- Read a collection, one item, and a filtered list with GET.
-- Tell GET, POST, PUT, PATCH, and DELETE apart.
+- Load products from JSON Server when the Products page opens.
+- Store the result, the loading state, and the error message with `useState`.
+- Run the request once with `useEffect`.
+- Show a different message for loading, failure, and an empty list.
 
 ### Implementation steps
 
-1. Create this branch from `03-react-routing`.
-2. Install `json-server@0.17.4` as a development dependency.
-3. Add `db.json` with 16 products and empty `users` and `orders` arrays.
-4. Add the `server` script: `json-server --watch db.json --port 3001`.
-5. Start the API in its own terminal and test the endpoints below.
-6. Leave the React product list as the static array from the previous lesson.
+1. Create this branch from `04-json-server`.
+2. Start JSON Server with `npm run server` so `http://localhost:3001` is available.
+3. Remove the static product array from `src/pages/Products.jsx`.
+4. Add `products`, `loading`, and `error` state.
+5. Write `getProducts` in the same file. It uses `fetch` and `async` / `await`.
+6. Call `getProducts` from `useEffect` with an empty dependency array.
+7. Render a loading message, an error message, "No products found.", or the product grid.
 
-### Sample requests
-
-Base URL: `http://localhost:3001`
-
-| Request | What it returns |
-| --- | --- |
-| `GET /products` | All 16 products |
-| `GET /products/1` | The product whose `id` is 1 |
-| `GET /products?category=Electronics` | Only Electronics products |
-| `GET /users` | An empty array |
-| `GET /orders` | An empty array |
+`ProductCard` still receives one `product` object through props. The fetch stays inside `Products.jsx` so the request is easy to read.
 
 ### Concepts introduced
 
-JSON Server turns `db.json` into a small REST API. Each top-level key becomes a collection. `products`, `users`, and `orders` are the three collections.
-
-- **GET**: read data. Nothing in `db.json` changes. `GET /products` reads the whole collection. `GET /products/1` reads one product. `GET /products?category=Electronics` reads only products whose `category` is Electronics.
-- **POST**: create a new item. `POST /users` with a JSON body adds one user to the `users` array.
-- **PUT**: replace a whole item. `PUT /products/1` sends a full product object and replaces product 1.
-- **PATCH**: change part of an item. `PATCH /products/1` with `{ "stock": 4 }` updates the stock and leaves the other fields as they are.
-- **DELETE**: remove an item. `DELETE /orders/1` removes the order whose `id` is 1.
-
-The React pages do not call this API yet. The next lesson loads the products with `fetch`.
+- **useState**: remembers a value between renders. `products` starts as `[]`, `loading` starts as `true`, and `error` starts as `""`. Calling `setProducts`, `setLoading`, or `setError` updates the value and renders the component again.
+- **useEffect**: runs code after the component appears on the page. The products request belongs here because it talks to the network, which is not part of drawing the page.
+- **Dependency array**: the second argument of `useEffect`. `[]` means "run this once, when the component first mounts." Later lessons can put values in the array when the effect should run again after those values change.
+- **async / await**: `async` marks `getProducts` as a function that waits on a promise. `await fetch(...)` pauses that function until the response arrives, then continues on the next line. `response.ok` is checked before `response.json()` so a failed HTTP status is not treated as product data.
+- **try, catch, and finally**: `try` wraps the request. `catch` runs when the request throws, including a failed `response.ok`, and stores the error message. `finally` runs after success or failure and sets `loading` to `false`.
+- **Conditional rendering**: the page chooses one piece of JSX. While `loading` is true, it shows "Loading products...". If `error` has text, it shows that message. If `products` is empty, it shows "No products found." Otherwise `products.map()` renders a `ProductCard` for each item.
 
 ## What comes next
 
-The next lesson, branch `05-fetch-products`, replaces the static product array with data from `GET /products`.
+The next lesson, branch `06-search-filter`, lets students search and filter the products loaded from the API.
